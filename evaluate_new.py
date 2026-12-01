@@ -245,7 +245,7 @@ if __name__ == "__main__":
     # Note: Adjust the string format below if case 162 has a different suffix like '_ieee_dtc'
     case_name = args.case_name  # <--- ONLY CHANGE THIS STRING (e.g., pglib_opf_case3_lmbd, pglib_opf_case14_ieee, etc.)
     total_samples = 10000
-    model_dir = os.path.join(r"M:\projects\ACOPF-feasible\model", str(bus_number))
+    model_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "model", str(bus_number))
     
     print(f"Targeting Dataset: {case_name}")
     print(f"Looking for models in: {model_dir}")
@@ -812,7 +812,7 @@ if __name__ == "__main__":
         
         plt.title(
             f"Maximum Constraint Violations: {bus_number}-Bus Case\n"
-            f"Pooled across 5 runs ({len(mask):,} test instances per run)",
+            f"Pooled across 5 runs ({mask.sum():,} test instances per run)",
             fontsize=14,
             fontweight="bold"
         )
